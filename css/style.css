@@ -718,7 +718,7 @@ section {
 
 .servicos-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 8px;
 }
@@ -1586,3 +1586,36 @@ section {
   .beneficios-grid { grid-template-columns: 1fr; }
   .sobre-card-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== CLIENTES ATENDIDOS ===== */
+.clientes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 48px 0;
+}
+.cliente-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 32px;
+  transition: border-color .3s, transform .3s;
+}
+.cliente-card:hover { border-color: var(--blue-primary); transform: translateY(-4px); }
+.cliente-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.cliente-logo { height: 34px; max-width: 200px; object-fit: contain; }
+.cliente-setor {
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--blue-accent); border: 1px solid rgba(77, 166, 255, .35);
+  padding: 4px 12px; border-radius: 999px;
+}
+.cliente-card h3 { font-size: 22px; margin-bottom: 10px; }
+.cliente-card > p { color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7; }
+.cliente-servicos { list-style: none; padding: 0; margin: 0; }
+.cliente-servicos li {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .06);
+  color: var(--text-secondary); font-size: 15px;
+}
+.cliente-servicos i { color: var(--blue-accent); margin-top: 4px; width: 16px; }
+@media (max-width: 768px) { .clientes-grid { grid-template-columns: 1fr; } }
