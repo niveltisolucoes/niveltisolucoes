@@ -100,10 +100,13 @@ a.link-seta:hover svg, article:hover .link-seta svg { transform: translateX(3px)
 /* ---------- Topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 100; height: var(--topo-altura);
-  background: rgba(2, 4, 10, 0.92); border-bottom: 1px solid transparent;
+  border-bottom: 1px solid transparent;
   transition: border-color var(--transicao);
 }
-@supports (backdrop-filter: blur(8px)) { .topo { background: rgba(2, 4, 10, 0.8); backdrop-filter: blur(8px); } }
+/* Fundo e desfoque num pseudo-elemento: backdrop-filter direto no .topo faria
+   o menu mobile (position: fixed) ficar preso à altura do cabeçalho. */
+.topo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(2, 4, 10, 0.92); }
+@supports (backdrop-filter: blur(8px)) { .topo::before { background: rgba(2, 4, 10, 0.8); backdrop-filter: blur(8px); } }
 .topo.rolado { border-bottom-color: var(--borda-suave); }
 .topo-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .marca img { height: 44px; width: auto; }
