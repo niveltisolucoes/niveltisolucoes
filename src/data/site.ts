@@ -11,7 +11,7 @@ export const site = {
   whatsapp: '5585996267173',
   whatsappExibicao: '(85) 9 9626-7173',
   email: 'niveltisolucoe@gmail.com',
-  instagram: 'niveltitecnologia',
+  instagram: 'niveltisolucoes',
 };
 
 export const nav = [
