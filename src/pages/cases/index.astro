@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import CtaFaixa from '../../components/CtaFaixa.astro';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo="Cases" descricao="Projetos de GLPI, infraestrutura e suporte técnico entregues pela NivelTI Soluções.">
+  <PageHeader
+    rotulo="Cases"
+    titulo="Projetos entregues"
+    texto="Alguns dos projetos em que a NivelTI ajudou empresas a organizar o atendimento, migrar sistemas e estruturar a TI."
+    trilha={[{ href: '/cases/', label: 'Cases' }]}
+  />
+
+  <section class="secao">
+    <div class="container">
+      <div class="cases-grid">
+        {cases.map((c) => <CaseCard item={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaFaixa titulo="Quer um resultado assim na sua empresa?" mensagem="Olá, NivelTI! Vi os cases no site e gostaria de falar sobre um projeto para minha empresa." />
+</Base>

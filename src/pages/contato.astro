@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink, instagramUrl } from '../data/site';
+
+const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo="Contato" descricao="Fale com a NivelTI Soluções pelo WhatsApp, e-mail ou formulário. Atendemos Fortaleza e Região Metropolitana.">
+  <PageHeader
+    rotulo="Contato"
+    titulo="Vamos conversar sobre a TI da sua empresa"
+    texto="Preencha o formulário e a mensagem abre pronta no WhatsApp. Se preferir, use um dos canais ao lado."
+    trilha={[{ href: '/contato/', label: 'Contato' }]}
+  />
+
+  <section class="secao">
+    <div class="container contato-grid">
+      <form id="formContato" class="formulario" data-whatsapp={site.whatsapp} novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required />
+        </div>
+        <div class="campo">
+          <label for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" type="text" autocomplete="organization" />
+        </div>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="telefone">WhatsApp</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(85) 9 0000-0000" required />
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="servico">Assunto</label>
+          <select id="servico" name="servico">
+            <option value="">Selecione</option>
+            {servicos.map((s) => <option value={s.data.titulo}>{s.data.titulo}</option>)}
+            <option value="Ainda não sei">Ainda não sei, preciso de orientação</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Como podemos ajudar?</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+        </div>
+        <p class="form-erro" id="formErro" role="alert" hidden>Preencha nome, WhatsApp e mensagem.</p>
+        <button type="submit" class="btn btn-cta"><Icon name="chat" size={20} /> Enviar pelo WhatsApp</button>
+      </form>
+
+      <aside class="contato-canais">
+        <a class="canal" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <Icon name="chat" />
+          <span><strong>WhatsApp</strong>{site.whatsappExibicao}</span>
+        </a>
+        <a class="canal" href={`mailto:${site.email}`}>
+          <Icon name="mail" />
+          <span><strong>E-mail</strong>{site.email}</span>
+        </a>
+        <a class="canal" href={instagramUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          <span><strong>Instagram</strong>@{site.instagram}</span>
+        </a>
+        <div class="canal">
+          <Icon name="pin" />
+          <span><strong>Atendimento</strong>{site.regiao}, remoto e presencial</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

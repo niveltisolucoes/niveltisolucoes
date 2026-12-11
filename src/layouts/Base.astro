@@ -1,0 +1,75 @@
+---
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/800.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink, instagramUrl } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+const { titulo, descricao = site.descricao } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${site.nome}` : `${site.nome} | Suporte, infraestrutura e GLPI em Fortaleza`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imagemOg = new URL('/img/logo-nivelti.png', Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.nome,
+  description: site.descricao,
+  url: Astro.site?.toString(),
+  logo: new URL('/img/logo-nivelti.png', Astro.site).toString(),
+  email: site.email,
+  telephone: `+${site.whatsapp}`,
+  areaServed: site.regiao,
+  address: { '@type': 'PostalAddress', addressLocality: site.cidade, addressRegion: site.uf, addressCountry: 'BR' },
+  sameAs: [instagramUrl],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#02040A" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagemOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+
+    <a href={whatsappLink()} class="whats-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+      <Icon name="chat" size={28} />
+    </a>
+
+    <script is:inline src="/js/site.js" defer></script>
+  </body>
+</html>

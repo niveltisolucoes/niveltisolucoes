@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import CtaFaixa from '../components/CtaFaixa.astro';
+import { site } from '../data/site';
+
+const principios = [
+  { icone: 'search', titulo: 'Entender antes de propor', texto: 'Cada empresa tem uma rotina. Começamos pelo diagnóstico, não por um pacote pronto.' },
+  { icone: 'file', titulo: 'Tudo documentado', texto: 'O que configuramos fica registrado e é entregue para a empresa. A informação é sua.' },
+  { icone: 'shield', titulo: 'Segurança em primeiro lugar', texto: 'Toda mudança em produção tem backup e plano de retorno.' },
+  { icone: 'refresh', titulo: 'Resolver de vez', texto: 'Olhamos para o problema que se repete e corrigimos a causa, não só o sintoma.' },
+];
+---
+<Base titulo="Sobre" descricao="Conheça a NivelTI Soluções, consultoria de TI em Fortaleza focada em suporte, infraestrutura, monitoramento e GLPI.">
+  <PageHeader
+    rotulo="Sobre a NivelTI"
+    titulo="Tecnologia que sustenta. Gestão que transforma."
+    trilha={[{ href: '/sobre/', label: 'Sobre' }]}
+  />
+
+  <section class="secao">
+    <div class="container sobre-grid">
+      <div class="prosa">
+        <p class="lead">
+          A NivelTI Soluções é uma consultoria de TI de {site.cidade} que ajuda empresas a terem uma tecnologia mais organizada, segura e previsível.
+        </p>
+        <p>
+          Atuamos no suporte técnico do dia a dia, na infraestrutura, no monitoramento e na gestão de chamados com GLPI. A experiência vem de projetos de central de serviços, migração de servidores e atendimento a empresas de diferentes portes e segmentos.
+        </p>
+        <p>
+          O nome vem da ideia de subir de nível: sair do improviso, onde cada problema é resolvido de um jeito, para uma TI com processo, histórico e controle. É o que o símbolo da marca representa, com os blocos empilhados e a seta subindo.
+        </p>
+        <p>
+          Atendemos {site.regiao}, de forma remota e presencial.
+        </p>
+      </div>
+      <aside class="caixa caixa-selo">
+        <p class="selo">Pessoas · Tecnologia · Resultados</p>
+        <ul class="lista-check">
+          <li><Icon name="check" size={16} /> Suporte técnico</li>
+          <li><Icon name="check" size={16} /> Infraestrutura de TI</li>
+          <li><Icon name="check" size={16} /> GLPI e gestão de chamados</li>
+          <li><Icon name="check" size={16} /> Monitoramento</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="secao secao-escura">
+    <div class="container">
+      <div class="secao-cabeca">
+        <p class="rotulo">Como pensamos</p>
+        <h2>Princípios de trabalho</h2>
+      </div>
+      <div class="principios-grid">
+        {principios.map((p) => (
+          <div class="principio">
+            <div class="icone-caixa"><Icon name={p.icone} /></div>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFaixa />
+</Base>

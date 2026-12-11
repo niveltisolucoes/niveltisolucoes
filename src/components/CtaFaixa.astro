@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  mensagem?: string;
+}
+const {
+  titulo = 'Sua empresa precisa de uma TI mais organizada?',
+  texto = 'Conte o que está acontecendo. A primeira conversa serve para entender o cenário e indicar o melhor caminho.',
+  mensagem,
+} = Astro.props;
+---
+<section class="cta-faixa">
+  <div class="container cta-faixa-inner">
+    <div>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="cta-acoes">
+      <a href={whatsappLink(mensagem)} class="btn btn-cta" target="_blank" rel="noopener noreferrer">
+        <Icon name="chat" size={20} /> Chamar no WhatsApp
+      </a>
+      <a href="/contato/" class="btn btn-linha">Enviar mensagem</a>
+    </div>
+  </div>
+</section>

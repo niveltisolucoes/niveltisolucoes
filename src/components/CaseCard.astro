@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  item: CollectionEntry<'cases'>;
+}
+const { item } = Astro.props;
+const { cliente, setor, logo, resumo, tags } = item.data;
+---
+<article class="case-card">
+  <div class="case-logo">
+    <img src={logo} alt={cliente} loading="lazy" />
+  </div>
+  <div class="case-corpo">
+    <p class="case-setor">{setor}</p>
+    <h3><a href={`/cases/${item.id}/`} class="link-card">{cliente}</a></h3>
+    <p>{resumo}</p>
+    <ul class="tags">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+    <span class="link-seta">Ver case <Icon name="arrow" size={18} /></span>
+  </div>
+</article>

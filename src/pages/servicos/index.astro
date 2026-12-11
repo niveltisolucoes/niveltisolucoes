@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import CtaFaixa from '../../components/CtaFaixa.astro';
+
+const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo="Serviços" descricao="Suporte técnico, infraestrutura, GLPI e monitoramento para empresas em Fortaleza e Região Metropolitana.">
+  <PageHeader
+    rotulo="Serviços"
+    titulo="Soluções de TI para empresas"
+    texto="Atendemos desde o problema do dia a dia até projetos de infraestrutura e gestão de chamados. Escolha um serviço para ver os detalhes."
+    trilha={[{ href: '/servicos/', label: 'Serviços' }]}
+  />
+
+  <section class="secao">
+    <div class="container lista-servicos">
+      {servicos.map((s) => (
+        <article class="servico-linha">
+          <div class="icone-caixa"><Icon name={s.data.icone} /></div>
+          <div class="servico-linha-texto">
+            <h2><a href={`/servicos/${s.id}/`} class="link-card">{s.data.titulo}</a></h2>
+            <p>{s.data.resumo}</p>
+            <ul class="mini-lista">
+              {s.data.entregas.slice(0, 3).map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+            </ul>
+          </div>
+          <span class="link-seta">Detalhes <Icon name="arrow" size={18} /></span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaFaixa titulo="Não sabe qual serviço sua empresa precisa?" texto="Descreva o problema e indicamos o melhor caminho. A primeira conversa não tem custo." />
+</Base>

@@ -1,0 +1,65 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import CtaFaixa from '../../components/CtaFaixa.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((c) => ({ params: { slug: c.id }, props: { item: c } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+const servicos = (await Promise.all(d.servicos.map((id) => getEntry('servicos', id)))).filter((s) => s !== undefined);
+---
+<Base titulo={`Case ${d.cliente}`} descricao={d.resumo}>
+  <PageHeader
+    rotulo={`Case · ${d.setor}`}
+    titulo={d.cliente}
+    texto={d.resumo}
+    trilha={[{ href: '/cases/', label: 'Cases' }, { href: `/cases/${item.id}/`, label: d.cliente }]}
+  >
+    <ul class="tags">
+      {d.tags.map((t) => <li>{t}</li>)}
+    </ul>
+  </PageHeader>
+
+  <section class="secao">
+    <div class="container detalhe-grid">
+      <div class="prosa">
+        <Content />
+        {d.depoimento && (
+          <blockquote class="depoimento">
+            <p>“{d.depoimento.texto}”</p>
+            <footer>{d.depoimento.autor}, {d.depoimento.cargo}</footer>
+          </blockquote>
+        )}
+      </div>
+
+      <aside class="detalhe-lateral">
+        <div class="caixa caixa-logo">
+          <img src={d.logo} alt={d.cliente} />
+        </div>
+        <div class="caixa">
+          <h2><Icon name="check" size={20} /> Entregas</h2>
+          <ul class="lista-check">
+            {d.entregas.map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+          </ul>
+        </div>
+        {servicos.length > 0 && (
+          <div class="caixa">
+            <h2><Icon name="file" size={20} /> Serviços envolvidos</h2>
+            <ul class="lista-links">
+              {servicos.map((s) => <li><a href={`/servicos/${s.id}/`}>{s.data.titulo} <Icon name="arrow" size={16} /></a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <CtaFaixa titulo="Sua empresa tem um desafio parecido?" mensagem={`Olá, NivelTI! Vi o case ${d.cliente} no site e gostaria de conversar sobre um projeto parecido.`} />
+</Base>

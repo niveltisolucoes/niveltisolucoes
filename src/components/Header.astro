@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { nav, whatsappLink } from '../data/site';
+
+const atual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const ativo = (href: string) => {
+  const h = href.replace(/\/+$/, '') || '/';
+  return h === '/' ? atual === '/' : atual === h || atual.startsWith(h + '/');
+};
+---
+<header class="topo" id="topo">
+  <div class="container topo-inner">
+    <a href="/" class="marca" aria-label="NivelTI Soluções, página inicial">
+      <img src="/img/logo-nivelti.png" alt="NivelTI Soluções" width="160" height="48" />
+    </a>
+
+    <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">
+      <Icon name="menu" class="i-abrir" />
+      <Icon name="close" class="i-fechar" />
+    </button>
+
+    <nav id="menuPrincipal" class="menu" aria-label="Principal">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a href={whatsappLink()} class="btn btn-cta btn-sm" target="_blank" rel="noopener noreferrer">
+        <Icon name="chat" size={18} /> Falar no WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>

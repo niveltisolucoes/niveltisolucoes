@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import CtaFaixa from '../../components/CtaFaixa.astro';
+import { whatsappLink } from '../../data/site';
+
+export async function getStaticPaths() {
+  const servicos = await getCollection('servicos');
+  return servicos.map((s) => ({ params: { slug: s.id }, props: { servico: s } }));
+}
+
+const { servico } = Astro.props;
+const { Content } = await render(servico);
+const d = servico.data;
+
+const cases = (await getCollection('cases', (c) => c.data.servicos.includes(servico.id)))
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+const outros = (await getCollection('servicos', (s) => s.id !== servico.id))
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base titulo={d.titulo} descricao={d.resumo}>
+  <PageHeader
+    rotulo="Serviço"
+    titulo={d.titulo}
+    texto={d.resumo}
+    trilha={[{ href: '/servicos/', label: 'Serviços' }, { href: `/servicos/${servico.id}/`, label: d.titulo }]}
+  >
+    <a href={whatsappLink(d.mensagemWhatsapp)} class="btn btn-cta" target="_blank" rel="noopener noreferrer">
+      <Icon name="chat" size={20} /> Solicitar este serviço
+    </a>
+  </PageHeader>
+
+  <section class="secao">
+    <div class="container detalhe-grid">
+      <div class="prosa">
+        <Content />
+        <h2>Para quem é</h2>
+        <p>{d.paraQuem}</p>
+      </div>
+
+      <aside class="detalhe-lateral">
+        <div class="caixa caixa-alerta">
+          <h2><Icon name="alert" size={20} /> Sinais de que você precisa</h2>
+          <ul>
+            {d.sinais.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="caixa">
+          <h2><Icon name="check" size={20} /> O que está incluído</h2>
+          <ul class="lista-check">
+            {d.entregas.map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="secao secao-escura">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="rotulo">Na prática</p>
+          <h2>Cases com este serviço</h2>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => <CaseCard item={c} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao-cabeca">
+        <p class="rotulo">Veja também</p>
+        <h2>Outros serviços</h2>
+      </div>
+      <ul class="outros-servicos">
+        {outros.map((o) => (
+          <li>
+            <a href={`/servicos/${o.id}/`}>
+              <Icon name={o.data.icone} size={20} />
+              <span>{o.data.titulo}</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaFaixa mensagem={d.mensagemWhatsapp} />
+</Base>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto?: string;
+  trilha?: { href: string; label: string }[];
+}
+const { rotulo, titulo, texto, trilha = [] } = Astro.props;
+---
+<section class="pagina-topo">
+  <div class="container">
+    {trilha.length > 0 && (
+      <nav class="trilha" aria-label="Você está em">
+        <a href="/">Início</a>
+        {trilha.map((t) => (<><span aria-hidden="true">/</span><a href={t.href}>{t.label}</a></>))}
+      </nav>
+    )}
+    <p class="rotulo">{rotulo}</p>
+    <h1>{titulo}</h1>
+    <div class="barra-dupla" aria-hidden="true"></div>
+    {texto && <p class="pagina-topo-texto">{texto}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { site, nav, whatsappLink, instagramUrl } from '../data/site';
+
+const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="container">
+    <div class="barra-dupla" aria-hidden="true"></div>
+    <div class="rodape-grid">
+      <div class="rodape-marca">
+        <img src="/img/logo-nivelti.png" alt="NivelTI Soluções" width="160" height="48" loading="lazy" />
+        <p>{site.descricao}</p>
+        <p class="assinatura">{site.slogan}</p>
+      </div>
+
+      <div>
+        <h2 class="rodape-titulo">Serviços</h2>
+        <ul>
+          {servicos.map((s) => <li><a href={`/servicos/${s.id}/`}>{s.data.titulo}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="rodape-titulo">Navegação</h2>
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="rodape-titulo">Contato</h2>
+        <ul class="rodape-contato">
+          <li><Icon name="chat" size={18} /><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{site.whatsappExibicao}</a></li>
+          <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="instagram" size={18} /><a href={instagramUrl} target="_blank" rel="noopener noreferrer">@{site.instagram}</a></li>
+          <li><Icon name="pin" size={18} /><span>{site.regiao}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rodape-base">
+      <p>&copy; {ano} {site.nome}. Todos os direitos reservados.</p>
+      <p class="rodape-servicos">Monitoramento | Infraestrutura | Gestão de TI</p>
+    </div>
+  </div>
+</footer>
