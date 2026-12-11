@@ -174,6 +174,18 @@ a.link-seta:hover svg, article:hover .link-seta svg { transform: translateX(3px)
 .secao-cabeca-linha { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 @media (max-width: 700px) { .secao { padding: 64px 0; } }
 
+/* Quem somos (home) */
+.quem-somos { border-top: 1px solid var(--borda-suave); }
+.quem-somos-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+.quem-somos-grid h2 { max-width: 22ch; }
+.quem-somos-grid p { max-width: 60ch; margin-bottom: 1em; }
+.quem-somos-grid .link-seta { margin-top: 8px; }
+.quem-somos-fatos { display: flex; flex-direction: column; gap: 16px; }
+.quem-somos-fatos li { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--noite); border: 1px solid var(--borda-suave); border-radius: var(--raio); }
+.quem-somos-fatos h3 { margin-bottom: 4px; }
+.quem-somos-fatos p { font-size: 0.92rem; margin-bottom: 0; }
+@media (max-width: 900px) { .quem-somos-grid { grid-template-columns: 1fr; gap: 32px; } }
+
 /* Sinais */
 .sinais-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .sinal { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-left: 3px solid var(--vermelho); background: rgba(2, 4, 10, 0.45); border-radius: 0 var(--raio-sm) var(--raio-sm) 0; color: var(--branco); font-weight: 600; font-size: 0.95rem; }

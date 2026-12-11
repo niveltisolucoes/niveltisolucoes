@@ -9,6 +9,12 @@ import { site, whatsappLink } from '../data/site';
 const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem - b.data.ordem);
 const cases = (await getCollection('cases')).sort((a, b) => a.data.ordem - b.data.ordem);
 
+const fatos = [
+  { icone: 'pin', titulo: 'Atendimento local', texto: `${site.regiao}, de forma remota e presencial.` },
+  { icone: 'ticket', titulo: 'Experiência em GLPI', texto: 'Implantação, reestruturação e migração de centrais de serviço.' },
+  { icone: 'file', titulo: 'Tudo documentado', texto: 'O que configuramos fica registrado e é entregue para a empresa.' },
+];
+
 const sinais = [
   { icone: 'headset', texto: 'Equipe parada esperando alguém resolver um problema de computador' },
   { icone: 'activity', texto: 'Internet e Wi-Fi que caem ao longo do dia' },
@@ -55,6 +61,34 @@ const etapas = [
         </ul>
         <p class="painel-nota">Ilustrativo: é assim que acompanhamos o ambiente dos clientes.</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="secao quem-somos">
+    <div class="container quem-somos-grid">
+      <div>
+        <p class="rotulo">Quem somos</p>
+        <h2>Uma consultoria de TI de {site.cidade} para empresas que querem subir de nível</h2>
+        <div class="barra-dupla" aria-hidden="true"></div>
+        <p>
+          A NivelTI Soluções ajuda empresas a saírem do improviso na tecnologia. Cuidamos do suporte do dia a dia, da infraestrutura, do monitoramento e da gestão de chamados com GLPI, sempre com processo, histórico e documentação.
+        </p>
+        <p>
+          O nome vem dessa ideia: levar a TI da empresa para o próximo nível, com menos paradas e mais controle.
+        </p>
+        <a href="/sobre/" class="link-seta">Conheça a NivelTI <Icon name="arrow" size={18} /></a>
+      </div>
+      <ul class="quem-somos-fatos">
+        {fatos.map((f) => (
+          <li>
+            <div class="icone-caixa"><Icon name={f.icone} /></div>
+            <div>
+              <h3>{f.titulo}</h3>
+              <p>{f.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
