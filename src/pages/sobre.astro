@@ -5,6 +5,17 @@ import Icon from '../components/Icon.astro';
 import CtaFaixa from '../components/CtaFaixa.astro';
 import { site } from '../data/site';
 
+const missao = `Oferecer suporte, infraestrutura e gestão de TI acessíveis e confiáveis para empresas de ${site.cidade} e Região Metropolitana, prevenindo falhas antes que elas parem o negócio.`;
+const visao = `Ser referência em TI gerenciada para pequenas e médias empresas da Região Metropolitana de ${site.cidade}, reconhecida pela proximidade, pela proatividade e pelos resultados.`;
+const valores = [
+  { titulo: 'Pessoas primeiro', texto: 'Tecnologia existe para servir quem trabalha com ela.' },
+  { titulo: 'Proatividade', texto: 'Monitorar e agir antes da falha, não depois.' },
+  { titulo: 'Transparência', texto: 'Preço claro, relatório claro, sem "caixa-preta".' },
+  { titulo: 'Segurança', texto: 'Proteger os dados do cliente como se fossem nossos.' },
+  { titulo: 'Evolução contínua', texto: 'Subir de nível sempre, nós e o cliente.' },
+  { titulo: 'Compromisso com resultado', texto: 'Medimos sucesso pela operação do cliente rodando.' },
+];
+
 const principios = [
   { icone: 'search', titulo: 'Entender antes de propor', texto: 'Cada empresa tem uma rotina. Começamos pelo diagnóstico, não por um pacote pronto.' },
   { icone: 'file', titulo: 'Tudo documentado', texto: 'O que configuramos fica registrado e é entregue para a empresa. A informação é sua.' },
@@ -48,6 +59,34 @@ const principios = [
   </section>
 
   <section class="secao secao-escura">
+    <div class="container">
+      <div class="secao-cabeca">
+        <p class="rotulo">O que nos move</p>
+        <h2>Missão, visão e valores</h2>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-bloco">
+          <h3>Missão</h3>
+          <p>{missao}</p>
+        </div>
+        <div class="mvv-bloco">
+          <h3>Visão</h3>
+          <p>{visao}</p>
+        </div>
+      </div>
+      <h3 class="valores-titulo">Valores</h3>
+      <ul class="valores-grid">
+        {valores.map((v) => (
+          <li>
+            <h4>{v.titulo}</h4>
+            <p>{v.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao">
     <div class="container">
       <div class="secao-cabeca">
         <p class="rotulo">Como pensamos</p>

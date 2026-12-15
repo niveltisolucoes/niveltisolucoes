@@ -266,6 +266,17 @@ a.link-seta:hover svg, article:hover .link-seta svg { transform: translateX(3px)
 /* Sobre */
 .sobre-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: start; }
 .caixa-selo .selo { font-weight: 800; font-size: 1.25rem; color: var(--branco); margin-bottom: 12px; line-height: 1.15; }
+.mvv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+.mvv-bloco { padding-top: 20px; border-top: 2px solid var(--azul); }
+.mvv-bloco h3 { margin-bottom: 10px; }
+.mvv-bloco p { font-size: 1.1rem; line-height: 1.6; max-width: 52ch; }
+.valores-titulo { margin-bottom: 20px; }
+.valores-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.valores-grid li { padding: 18px 0; border-top: 1px solid var(--borda-suave); }
+.valores-grid h4 { color: var(--branco); font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+.valores-grid p { font-size: 0.93rem; }
+@media (max-width: 900px) { .mvv-grid { grid-template-columns: 1fr; gap: 32px; } .valores-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .valores-grid { grid-template-columns: 1fr; } }
 .principios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .principio { display: flex; flex-direction: column; gap: 14px; }
 .principio p { font-size: 0.93rem; }
