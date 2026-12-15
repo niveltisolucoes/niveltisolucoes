@@ -10,66 +10,47 @@ const servicos = (await getCollection('servicos')).sort((a, b) => a.data.ordem -
 const cases = (await getCollection('cases')).sort((a, b) => a.data.ordem - b.data.ordem);
 
 const fatos = [
-  { icone: 'pin', titulo: 'Atendimento local', texto: `${site.regiao}, de forma remota e presencial.` },
-  { icone: 'ticket', titulo: 'Experiência em GLPI', texto: 'Implantação, reestruturação e migração de centrais de serviço.' },
-  { icone: 'file', titulo: 'Tudo documentado', texto: 'O que configuramos fica registrado e é entregue para a empresa.' },
-];
-
-const sinais = [
-  { icone: 'headset', texto: 'Equipe parada esperando alguém resolver um problema de computador' },
-  { icone: 'activity', texto: 'Internet e Wi-Fi que caem ao longo do dia' },
-  { icone: 'ticket', texto: 'Pedidos de suporte perdidos entre WhatsApp, e-mail e corredor' },
-  { icone: 'shield', texto: 'Arquivos importantes sem backup ou com backup nunca testado' },
+  { titulo: 'Atendimento local', texto: `${site.regiao}, remoto e presencial.` },
+  { titulo: 'GLPI no dia a dia', texto: 'Implantação, reestruturação e migração de centrais de serviço.' },
+  { titulo: 'Tudo documentado', texto: 'O que configuramos fica registrado e é entregue para a empresa.' },
 ];
 
 const etapas = [
-  { icone: 'search', titulo: 'Diagnóstico', texto: 'Entendemos a rotina da empresa e levantamos o que existe hoje: equipamentos, acessos, rede e atendimento.' },
-  { icone: 'clipboard', titulo: 'Plano', texto: 'Priorizamos o que traz mais risco ou mais retrabalho e apresentamos uma proposta clara, sem surpresas.' },
-  { icone: 'wrench', titulo: 'Execução', texto: 'Aplicamos as melhorias com a menor parada possível, sempre com backup e plano de retorno.' },
-  { icone: 'refresh', titulo: 'Acompanhamento', texto: 'Seguimos junto com suporte, monitoramento e documentação, para os problemas não voltarem.' },
+  { titulo: 'Diagnóstico', texto: 'Entendemos a rotina da empresa e levantamos o que existe hoje: equipamentos, acessos, rede e atendimento.' },
+  { titulo: 'Plano', texto: 'Priorizamos o que traz mais risco ou retrabalho e apresentamos uma proposta clara.' },
+  { titulo: 'Execução', texto: 'Aplicamos as melhorias com a menor parada possível, sempre com backup e plano de retorno.' },
+  { titulo: 'Acompanhamento', texto: 'Seguimos com suporte, monitoramento e documentação para os problemas não voltarem.' },
 ];
 ---
 <Base>
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-texto">
-        <p class="rotulo">Consultoria e soluções em TI · {site.regiao}</p>
-        <h1>TI organizada para sua empresa <span class="azul">não parar</span><span class="ponto">.</span></h1>
-        <div class="barra-dupla" aria-hidden="true"></div>
-        <p class="hero-lead">
-          Suporte técnico, infraestrutura, monitoramento e GLPI para empresas que querem menos improviso e mais controle sobre a tecnologia.
-        </p>
-        <div class="hero-acoes">
-          <a href={whatsappLink()} class="btn btn-cta" target="_blank" rel="noopener noreferrer">
-            <Icon name="chat" size={20} /> Falar com um especialista
-          </a>
-          <a href="/servicos/" class="btn btn-linha">Conhecer os serviços</a>
-        </div>
+    <div class="container">
+      <h1>Suporte de TI, infraestrutura e GLPI para empresas de {site.cidade}</h1>
+      <p class="hero-lead">
+        A NivelTI cuida dos computadores, da rede, dos servidores e da gestão de chamados da sua empresa, com atendimento remoto e presencial em {site.regiao}.
+      </p>
+      <div class="hero-acoes">
+        <a href={whatsappLink()} class="btn btn-cta" target="_blank" rel="noopener noreferrer">
+          <Icon name="chat" size={20} /> Chamar no WhatsApp
+        </a>
+        <a href="/servicos/" class="btn btn-linha">Ver serviços</a>
       </div>
 
-      <aside class="hero-painel" aria-label="Exemplo de painel de monitoramento">
-        <div class="painel-topo">
-          <span class="painel-titulo">Visão do ambiente</span>
-          <span class="painel-status"><span class="led"></span> Operando</span>
-        </div>
-        <ul class="painel-lista">
-          <li><span>Servidor de arquivos</span><span class="ok">OK</span></li>
-          <li><span>Link de internet principal</span><span class="ok">OK</span></li>
-          <li><span>Backup diário</span><span class="ok">Concluído</span></li>
-          <li><span>Disco do servidor</span><span class="aviso">78%</span></li>
-          <li><span>Chamados abertos</span><span>4</span></li>
+      <div class="hero-clientes">
+        <p>Projetos recentes</p>
+        <ul>
+          {cases.map((c) => (
+            <li><a href={`/cases/${c.id}/`} title={`Case ${c.data.cliente}`}><img src={c.data.logo} alt={c.data.cliente} /></a></li>
+          ))}
         </ul>
-        <p class="painel-nota">Ilustrativo: é assim que acompanhamos o ambiente dos clientes.</p>
-      </aside>
+      </div>
     </div>
   </section>
 
   <section class="secao quem-somos">
     <div class="container quem-somos-grid">
       <div>
-        <p class="rotulo">Quem somos</p>
-        <h2>Uma consultoria de TI de {site.cidade} para empresas que querem subir de nível</h2>
-        <div class="barra-dupla" aria-hidden="true"></div>
+        <h2>Uma consultoria de TI de {site.cidade}</h2>
         <p>
           A NivelTI Soluções ajuda empresas a saírem do improviso na tecnologia. Cuidamos do suporte do dia a dia, da infraestrutura, do monitoramento e da gestão de chamados com GLPI, sempre com processo, histórico e documentação.
         </p>
@@ -78,31 +59,31 @@ const etapas = [
         </p>
         <a href="/sobre/" class="link-seta">Conheça a NivelTI <Icon name="arrow" size={18} /></a>
       </div>
-      <ul class="quem-somos-fatos">
+      <dl class="fatos">
         {fatos.map((f) => (
-          <li>
-            <div class="icone-caixa"><Icon name={f.icone} /></div>
-            <div>
-              <h3>{f.titulo}</h3>
-              <p>{f.texto}</p>
-            </div>
-          </li>
+          <div>
+            <dt>{f.titulo}</dt>
+            <dd>{f.texto}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </div>
   </section>
 
   <section class="secao secao-escura">
     <div class="container">
-      <div class="secao-cabeca">
-        <p class="rotulo">Sinais de alerta</p>
-        <h2>Se isso acontece na sua empresa, a TI está custando caro</h2>
+      <div class="secao-cabeca secao-cabeca-linha">
+        <h2>Serviços</h2>
+        <a href="/servicos/" class="link-seta">Ver detalhes de cada serviço <Icon name="arrow" size={18} /></a>
       </div>
-      <ul class="sinais-grid">
-        {sinais.map((s) => (
-          <li class="sinal">
-            <Icon name={s.icone} />
-            <span>{s.texto}</span>
+      <ul class="servicos-lista">
+        {servicos.map((s) => (
+          <li>
+            <a href={`/servicos/${s.id}/`}>
+              <h3>{s.data.titulo}</h3>
+              <p>{s.data.resumo}</p>
+              <Icon name="arrow" size={20} />
+            </a>
           </li>
         ))}
       </ul>
@@ -112,32 +93,7 @@ const etapas = [
   <section class="secao">
     <div class="container">
       <div class="secao-cabeca secao-cabeca-linha">
-        <div>
-          <p class="rotulo">Serviços</p>
-          <h2>O que fazemos</h2>
-        </div>
-        <a href="/servicos/" class="link-seta">Todos os serviços <Icon name="arrow" size={18} /></a>
-      </div>
-      <div class="servicos-grid">
-        {servicos.map((s) => (
-          <article class="servico-card">
-            <div class="icone-caixa"><Icon name={s.data.icone} /></div>
-            <h3><a href={`/servicos/${s.id}/`} class="link-card">{s.data.titulo}</a></h3>
-            <p>{s.data.resumo}</p>
-            <span class="link-seta">Saiba mais <Icon name="arrow" size={18} /></span>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="secao secao-escura">
-    <div class="container">
-      <div class="secao-cabeca secao-cabeca-linha">
-        <div>
-          <p class="rotulo">Cases</p>
-          <h2>Projetos entregues</h2>
-        </div>
+        <h2>Projetos entregues</h2>
         <a href="/cases/" class="link-seta">Ver todos os cases <Icon name="arrow" size={18} /></a>
       </div>
       <div class="cases-grid">
@@ -146,17 +102,14 @@ const etapas = [
     </div>
   </section>
 
-  <section class="secao">
+  <section class="secao secao-escura">
     <div class="container">
       <div class="secao-cabeca">
-        <p class="rotulo">Como trabalhamos</p>
-        <h2>Do diagnóstico ao acompanhamento</h2>
+        <h2>Como trabalhamos</h2>
       </div>
       <ol class="etapas">
-        {etapas.map((e, i) => (
-          <li class="etapa">
-            <span class="etapa-num">{String(i + 1).padStart(2, '0')}</span>
-            <Icon name={e.icone} />
+        {etapas.map((e) => (
+          <li>
             <h3>{e.titulo}</h3>
             <p>{e.texto}</p>
           </li>

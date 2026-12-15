@@ -17,7 +17,6 @@ const { rotulo, titulo, texto, trilha = [] } = Astro.props;
     )}
     <p class="rotulo">{rotulo}</p>
     <h1>{titulo}</h1>
-    <div class="barra-dupla" aria-hidden="true"></div>
     {texto && <p class="pagina-topo-texto">{texto}</p>}
     <slot />
   </div>
